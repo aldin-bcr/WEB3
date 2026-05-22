@@ -1,0 +1,36 @@
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  main {
+    flex: 1; /* pour pousser le footer en bas */
+  }
+
+  footer {
+    background: rgb(29, 57, 180);
+    text-align: center;
+    padding: 1rem 0;
+    font-size: 0.9rem;
+    color: #c4c4c4;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+    margin-top: 16px;
+  }
+
+  footer p {
+    margin: 0;
+  }
+</style>
+
+
+<footer>
+  <p>© {{ "now"|date("Y") }} Translator. Tous droits réservés.</p>
+</footer>
+

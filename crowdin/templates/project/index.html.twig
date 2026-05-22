@@ -1,0 +1,177 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Projets{% endblock %}
+
+{% block body %}
+<style>
+    .project-list-container {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .project-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .project-header h1 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #212529;
+    }
+
+    .project-item {
+        background-color: #fff;
+        border-radius: 12px;
+        padding: 1rem 1.5rem;
+        margin-bottom: 1rem;
+        border-left: 5px solid #0d6efd;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 600px;
+        transition: box-shadow 0.25s ease;
+    }
+    .project-item:hover {
+        box-shadow: 0 6px 15px rgba(13, 110, 253, 0.2);
+    }
+
+    .project-name {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #212529;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 70%;
+    }
+
+    .btn-group {
+        display: flex;
+        gap: 0.8rem;
+    }
+
+    .btn-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.3rem;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        transition: color 0.25s ease;
+        width: 36px;
+        height: 36px;
+        color: #6c757d; /* gris moyen */
+        background: transparent;
+        text-decoration: none;
+    }
+    .btn-icon svg {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+    }
+
+    .btn-icon:hover {
+        color: #0d6efd;
+        background: rgba(13, 110, 253, 0.1);
+    }
+
+    form .btn-icon {
+        border: none;
+    }
+
+    .alert-custom {
+        max-width: 700px;
+        margin: 1rem auto;
+    }
+
+    .no-projects {
+        font-style: italic;
+        color: #666;
+        text-align: center;
+        margin-top: 2rem;
+        font-size: 1.1rem;
+    }
+
+    .btn-primary {
+        background: rgb(29, 57, 180);
+        color: #fff;
+        font-weight: 600;
+        padding: 0.8rem 2rem;
+        font-size: 1.3rem;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background 0.4s ease;
+        box-shadow: 0 8px 20px rgb(255, 255, 255);
+        display: inline-block;
+        user-select: none;
+        text-decoration: none;
+    }
+    
+    .btn-primary:hover {
+        background: rgb(29, 57, 180);
+        box-shadow: 0 12px 28px rgba(255, 255, 255, 0.9);
+    }
+
+</style>
+
+<div class="project-list-container">
+    <div class="project-header">
+        <h1>Projets</h1>
+        <a href="{{ path('app_project_new') }}" class="btn-primary">Ajouter</a>
+    </div>
+
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label }} alert-custom">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    {% if projects is not empty %}
+        {% for project in projects %}
+            <div class="project-item">
+                <div class="project-name" title="{{ project.name }}">{{ project.name }}</div>
+                <div class="btn-group">
+                    <a href="{{ path('app_project_show', { id: project.id }) }}" class="btn-icon" title="Voir">
+                        <!-- Icône œil gris -->
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" >
+                            <path d="M12 5c-7 0-11 7-11 7s4 7 11 7 11-7 11-7-4-7-11-7zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/>
+                            <circle cx="12" cy="12" r="2.5"/>
+                        </svg>
+                    </a>
+
+                    {% if app.user and app.user == project.user %}
+                        <a href="{{ path('app_project_edit', { id: project.id }) }}" class="btn-icon" title="Modifier">
+                            <!-- Icône crayon gris -->
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" >
+                                <path d="M3 17.25V21h3.75l11.02-11.02-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/>
+                            </svg>
+                        </a>
+
+                        <form method="post" action="{{ path('app_project_delete', { id: project.id }) }}" style="display:inline;" onsubmit="return confirm('Confirmer la suppression du projet ?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ project.id) }}">
+                            <button type="submit" class="btn-icon" title="Supprimer">
+                                <!-- Icône poubelle gris -->
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" >
+                                    <path d="M3 6h18v2H3V6zm2 3h14l-1.5 12.5a1 1 0 0 1-1 1H7.5a1 1 0 0 1-1-1L5 9zm5 2v7h2v-7h-2zm4 0v7h2v-7h-2zM9 4h6v2H9V4z"/>
+                                </svg>
+                            </button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="no-projects">Aucun projet pour le moment. Cliquez sur "Nouveau projet" pour commencer !</p>
+    {% endif %}
+</div>
+{% endblock %}

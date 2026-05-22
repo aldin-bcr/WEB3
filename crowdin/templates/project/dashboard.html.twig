@@ -1,0 +1,478 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard - Statistiques globales{% endblock %}
+
+{% block stylesheets %}
+    <style>
+        .dashboard-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .kpi-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            margin-bottom: 1.5rem;
+        }
+        
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .kpi-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .kpi-value {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 0;
+        }
+        
+        .kpi-label {
+            font-size: 1.1rem;
+            margin: 0;
+            opacity: 0.9;
+        }
+        
+        .kpi-change {
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        .kpi-change.positive {
+            color: #28a745;
+        }
+        
+        .kpi-change.negative {
+            color: #dc3545;
+        }
+        
+        .chart-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .chart-title {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .recent-activity {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+        }
+        
+        .activity-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .activity-content {
+            flex: 1;
+        }
+        
+        .activity-title {
+            font-weight: 600;
+            margin: 0;
+            color: #333;
+        }
+        
+        .activity-time {
+            font-size: 0.85rem;
+            color: #666;
+            margin: 0;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="dashboard-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="display-4 mb-3">📊 Dashboard Global</h1>
+                <p class="lead mb-0">Vue d'ensemble de tous vos projets de traduction</p>
+            </div>
+            <div class="col-md-4 text-end">
+                <div class="text-white-50">
+                    <small>Dernière mise à jour : {{ "now"|date("d/m/Y H:i") }}</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- KPI Cards -->
+    <div class="stats-grid">
+        <div class="kpi-card bg-primary text-white">
+            <div class="card-body text-center">
+                <div class="kpi-icon">📁</div>
+                <h3 class="kpi-value">{{ stats.totalProjects ?? 0 }}</h3>
+                <p class="kpi-label">Projets</p>
+                <div class="kpi-change positive">+12% ce mois</div>
+            </div>
+        </div>
+        
+        <div class="kpi-card bg-success text-white">
+            <div class="card-body text-center">
+                <div class="kpi-icon">📝</div>
+                <h3 class="kpi-value">{{ stats.totalSources }}</h3>
+                <p class="kpi-label">Sources</p>
+                <div class="kpi-change positive">+8% cette semaine</div>
+            </div>
+        </div>
+        
+        <div class="kpi-card bg-info text-white">
+            <div class="card-body text-center">
+                <div class="kpi-icon">✅</div>
+                <h3 class="kpi-value">{{ stats.totalTranslations }}</h3>
+                <p class="kpi-label">Traductions</p>
+                <div class="kpi-change positive">+15% cette semaine</div>
+            </div>
+        </div>
+        
+        <div class="kpi-card bg-warning text-white">
+            <div class="card-body text-center">
+                <div class="kpi-icon">⏳</div>
+                <h3 class="kpi-value">{{ stats.pending }}</h3>
+                <p class="kpi-label">En attente</p>
+                <div class="kpi-change negative">-5% cette semaine</div>
+            </div>
+        </div>
+        
+        <div class="kpi-card bg-secondary text-white">
+            <div class="card-body text-center">
+                <div class="kpi-icon">💬</div>
+                <h3 class="kpi-value">{{ stats.messages }}</h3>
+                <p class="kpi-label">Messages</p>
+                <div class="kpi-change positive">+3% aujourd'hui</div>
+            </div>
+        </div>
+        
+        <div class="kpi-card bg-dark text-white">
+            <div class="card-body text-center">
+                <div class="kpi-icon">🌍</div>
+                <h3 class="kpi-value">{{ stats.translationsByLang|length }}</h3>
+                <p class="kpi-label">Langues</p>
+                <div class="kpi-change positive">+2 nouvelles</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="chart-container">
+                <h3 class="chart-title">🌍 Traductions par langue</h3>
+                <div id="chartLangues"></div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="chart-container">
+                <h3 class="chart-title">📊 Répartition globale</h3>
+                <div id="chartGlobal"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Overview -->
+    <div class="row">
+        <div class="col-12">
+            <div class="chart-container">
+                <h3 class="chart-title">📈 Avancement des projets</h3>
+                <div id="chartProgress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="row">
+        <div class="col-12">
+            <div class="recent-activity">
+                <h3 class="mb-4">🕒 Activité récente</h3>
+                <div class="activity-item">
+                    <div class="activity-icon bg-success text-white">✅</div>
+                    <div class="activity-content">
+                        <h6 class="activity-title">Nouvelle traduction ajoutée</h6>
+                        <p class="activity-time">Il y a 5 minutes</p>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon bg-primary text-white">📝</div>
+                    <div class="activity-content">
+                        <h6 class="activity-title">Nouveau projet créé</h6>
+                        <p class="activity-time">Il y a 1 heure</p>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon bg-info text-white">💬</div>
+                    <div class="activity-content">
+                        <h6 class="activity-title">Message posté</h6>
+                        <p class="activity-time">Il y a 2 heures</p>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon bg-warning text-white">⏳</div>
+                    <div class="activity-content">
+                        <h6 class="activity-title">Traduction en attente</h6>
+                        <p class="activity-time">Il y a 3 heures</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script>
+    const stats = {{ stats|json_encode|raw }};
+    console.log("Stats globales :", stats);
+
+    // Configuration des couleurs
+    const colors = {
+        primary: '#007bff',
+        success: '#28a745',
+        warning: '#ffc107',
+        info: '#17a2b8',
+        danger: '#dc3545',
+        secondary: '#6c757d',
+        dark: '#343a40'
+    };
+
+    // === GRAPHIQUE EN BARRES - Traductions par langue ===
+    const langData = Object.entries(stats.translationsByLang).map(([lang, val]) => ({lang, val}));
+    
+    if (langData.length > 0) {
+        const margin = {top: 20, right: 30, bottom: 40, left: 60};
+        const chartWidth = 600 - margin.left - margin.right;
+        const chartHeight = 300 - margin.top - margin.bottom;
+
+        const svg1 = d3.select("#chartLangues")
+            .append("svg")
+            .attr("width", 600)
+            .attr("height", 300);
+
+        const g1 = svg1.append("g")
+            .attr("transform", `translate(${margin.left},${margin.top})`);
+
+        const x1 = d3.scaleBand()
+            .domain(langData.map(d => d.lang))
+            .range([0, chartWidth])
+            .padding(0.2);
+
+        const y1 = d3.scaleLinear()
+            .domain([0, d3.max(langData, d => d.val)])
+            .range([chartHeight, 0]);
+
+        // Barres avec gradient
+        g1.selectAll(".bar")
+            .data(langData)
+            .enter().append("rect")
+            .attr("class", "bar")
+            .attr("x", d => x1(d.lang))
+            .attr("width", x1.bandwidth())
+            .attr("y", chartHeight)
+            .attr("height", 0)
+            .attr("fill", colors.primary)
+            .attr("rx", 4)
+            .transition()
+            .duration(1000)
+            .delay((d, i) => i * 100)
+            .attr("y", d => y1(d.val))
+            .attr("height", d => chartHeight - y1(d.val));
+
+        // Labels sur les barres
+        g1.selectAll(".bar-label")
+            .data(langData)
+            .enter().append("text")
+            .attr("class", "bar-label")
+            .attr("x", d => x1(d.lang) + x1.bandwidth() / 2)
+            .attr("y", d => y1(d.val) - 5)
+            .attr("text-anchor", "middle")
+            .attr("font-size", "12px")
+            .attr("font-weight", "bold")
+            .attr("fill", colors.primary)
+            .text(d => d.val)
+            .style("opacity", 0)
+            .transition()
+            .duration(1000)
+            .delay((d, i) => i * 100 + 500)
+            .style("opacity", 1);
+
+        // Axes
+        g1.append("g")
+            .attr("transform", `translate(0,${chartHeight})`)
+            .call(d3.axisBottom(x1))
+            .selectAll("text")
+            .attr("font-size", "11px");
+
+        g1.append("g")
+            .call(d3.axisLeft(y1))
+            .selectAll("text")
+            .attr("font-size", "11px");
+    }
+
+    // === GRAPHIQUE EN SECTEURS - Répartition globale ===
+    const globalData = [
+        {label: "Traductions", value: stats.totalTranslations, color: colors.success},
+        {label: "En attente", value: stats.pending, color: colors.warning},
+        {label: "Messages", value: stats.messages, color: colors.info},
+    ];
+
+    const width = 250, height = 250, radius = Math.min(width, height) / 2 - 20;
+    const color = d3.scaleOrdinal()
+        .domain(globalData.map(d => d.label))
+        .range([colors.success, colors.warning, colors.info]);
+
+    const arc = d3.arc()
+        .innerRadius(50)
+        .outerRadius(radius);
+
+    const pie = d3.pie()
+        .value(d => d.value)
+        .sort(null);
+
+    const svg2 = d3.select("#chartGlobal")
+        .append("svg")
+        .attr("width", width)
+        .attr("height", height)
+        .append("g")
+        .attr("transform", `translate(${width/2},${height/2})`);
+
+    const arcs2 = svg2.selectAll("path")
+        .data(pie(globalData))
+        .enter().append("g")
+        .attr("class", "arc");
+
+    arcs2.append("path")
+        .attr("d", arc)
+        .attr("fill", d => color(d.data.label))
+        .attr("stroke", "#fff")
+        .attr("stroke-width", 2)
+        .style("opacity", 0)
+        .transition()
+        .duration(1000)
+        .style("opacity", 1);
+
+    // Labels avec pourcentages
+    arcs2.append("text")
+        .attr("transform", d => `translate(${arc.centroid(d)})`)
+        .attr("text-anchor", "middle")
+        .attr("font-size", "10px")
+        .attr("font-weight", "bold")
+        .attr("fill", "white")
+        .text(d => {
+            const total = d3.sum(globalData, x => x.value);
+            return total > 0 ? Math.round((d.value / total) * 100) + "%" : "0%";
+        });
+
+    // === GRAPHIQUE DE PROGRESSION ===
+    const progressData = [
+        {name: "Projet A", progress: 85},
+        {name: "Projet B", progress: 60},
+        {name: "Projet C", progress: 30},
+        {name: "Projet D", progress: 95},
+    ];
+
+    const progressMargin = {top: 20, right: 30, bottom: 40, left: 150};
+    const progressWidth = 800 - progressMargin.left - progressMargin.right;
+    const progressHeight = 200 - progressMargin.top - progressMargin.bottom;
+
+    const svg3 = d3.select("#chartProgress")
+        .append("svg")
+        .attr("width", 800)
+        .attr("height", 200);
+
+    const g3 = svg3.append("g")
+        .attr("transform", `translate(${progressMargin.left},${progressMargin.top})`);
+
+    const y3 = d3.scaleBand()
+        .domain(progressData.map(d => d.name))
+        .range([0, progressHeight])
+        .padding(0.1);
+
+    const x3 = d3.scaleLinear()
+        .domain([0, 100])
+        .range([0, progressWidth]);
+
+    // Barres de progression
+    g3.selectAll(".progress-bar")
+        .data(progressData)
+        .enter().append("rect")
+        .attr("class", "progress-bar")
+        .attr("x", 0)
+        .attr("y", d => y3(d.name))
+        .attr("width", 0)
+        .attr("height", y3.bandwidth())
+        .attr("fill", d => d.progress > 80 ? colors.success : d.progress > 50 ? colors.warning : colors.danger)
+        .attr("rx", 4)
+        .transition()
+        .duration(1500)
+        .delay((d, i) => i * 200)
+        .attr("width", d => x3(d.progress));
+
+    // Labels des projets
+    g3.append("g")
+        .call(d3.axisLeft(y3))
+        .selectAll("text")
+        .attr("font-size", "12px");
+
+    // Labels des pourcentages
+    g3.selectAll(".progress-label")
+        .data(progressData)
+        .enter().append("text")
+        .attr("class", "progress-label")
+        .attr("x", d => x3(d.progress) + 10)
+        .attr("y", d => y3(d.name) + y3.bandwidth() / 2)
+        .attr("dy", "0.35em")
+        .attr("font-size", "12px")
+        .attr("font-weight", "bold")
+        .attr("fill", "#333")
+        .text(d => d.progress + "%")
+        .style("opacity", 0)
+        .transition()
+        .duration(1000)
+        .delay((d, i) => i * 200 + 800)
+        .style("opacity", 1);
+</script>
+{% endblock %}

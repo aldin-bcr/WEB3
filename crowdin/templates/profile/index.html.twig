@@ -1,0 +1,138 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon compte{% endblock %}
+
+{% block body %}
+<style>
+    .profile-card {
+        max-width: 600px;
+        margin: 3rem auto;
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        padding: 2.5rem;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        text-align: center;
+    }
+
+    .avatar {
+        width: 100px;
+        height: 100px;
+        background-color: #1d39b4;
+        border-radius: 50%;
+        color: white;
+        font-size: 2.5rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem auto;
+        user-select: none;
+    }
+
+    .profile-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1d39b4;
+        margin-bottom: 2rem;
+    }
+
+    ul.profile-info {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        text-align: left;
+        font-size: 1.05rem;
+        color: #444;
+    }
+
+    ul.profile-info li {
+        padding: 1rem 0;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        flex-direction: column;
+    }
+
+    ul.profile-info li strong {
+        color: #1d39b4;
+        margin-bottom: 0.5rem;
+    }
+
+    .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .badge-role {
+        background-color: #0d6efd;
+        color: white;
+        border-radius: 12px;
+        padding: 5px 12px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .badge-lang {
+        background-color: #6c757d;
+        color: white;
+        border-radius: 12px;
+        padding: 5px 12px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+</style>
+
+<div class="profile-card">
+    <div class="profile-title">Mon compte</div>
+
+    <ul class="profile-info">
+        <li>
+            <strong>Email :</strong>
+            {{ user.email }}
+        </li>
+        <li>
+            <strong>Nom d'utilisateur :</strong>
+            {{ user.username }}
+        </li>
+        <li>
+            <strong>Description :</strong>
+            {{ user.description ?: 'Aucune description fournie.' }}
+        </li>
+        <li>
+            <strong>Fonction :</strong>
+            <div class="badges">
+                {% for role in user.roles %}
+                    {% if role == 'ROLE_ADMIN' %}
+                        <span class="badge-role">Admin</span>
+                    {% elseif role == 'ROLE_TRANSLATOR' %}
+                        <span class="badge-role">Traducteur</span>
+                    {% elseif role == 'ROLE_USER' %}
+                        <span class="badge-role">Utilisateur</span>
+                    {% else %}
+                        <span class="badge-role">{{ role }}</span>
+                    {% endif %}
+                {% else %}
+                    <em>Aucun rôle assigné</em>
+                {% endfor %}
+            </div>
+        </li>
+        <li>
+            <strong>Langue(s) maîtrisée(s) :</strong>
+            <div class="badges">
+                {% if user.languages is not empty %}
+                    {% for lang in user.languages %}
+                        <span class="badge-lang">{{ lang }}</span>
+                    {% endfor %}
+                {% else %}
+                    <em>Aucune langue renseignée</em>
+                {% endif %}
+            </div>
+        </li>
+        <li>
+            <strong>Sources traduites :</strong>
+            {{ translationCount }}
+        </li>
+    </ul>
+</div>
+{% endblock %}

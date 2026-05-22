@@ -1,0 +1,68 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Espace Traducteur{% endblock %}
+
+{% block body %}
+<style>
+
+    .project-card {
+        border: 1px solid #dee2e6;
+        border-radius: 10px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        background-color: #ffffff;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .project-card h5 {
+        margin: 0 0 0.5rem 0;
+    }
+
+    .project-card p {
+        margin: 0.25rem 0;
+    }
+
+    .btn-view {
+        margin-top: 0.5rem;
+    }
+
+    .no-projects {
+        text-align: center;
+        font-style: italic;
+        color: #666;
+    }
+
+        .translator-container {
+        max-width: 800px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background-color: #fdfdfd;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .translator-container h1 {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+</style>
+
+<div class="translator-container">
+    <h1>Bienvenue dans l’espace traducteur</h1>
+
+    {% if projects is not empty %}
+        <h2 class="mb-4">Projets disponibles pour traduction</h2>
+
+        {% for project in projects %}
+            <div class="project-card">
+                <h5>📁 Nom du projet : {{ project.name }}</h5>
+                <p>🌐 Langue source : <strong>{{ project.sourceLanguage }}</strong></p>
+                <a href="{{ path('app_project_show', { id: project.id }) }}" class="btn btn-sm btn-primary btn-view">Voir le projet</a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="no-projects">Aucun projet disponible pour traduction pour le moment.</p>
+    {% endif %}
+</div>
+{% endblock %}

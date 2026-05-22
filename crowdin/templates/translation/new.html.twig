@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle traduction{% endblock %}
+
+{% block body %}
+<style>
+    .translation-container {
+        max-width: 700px;
+        margin: 2rem auto;
+        background: #fff;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .translation-container h1 {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .translation-container h3 {
+        font-size: 1.2rem;
+        font-style: italic;
+        color: #444;
+        margin-bottom: 2rem;
+    }
+
+    .form-group {
+        margin-bottom: 1rem;
+    }
+
+    .btn-primary {
+        margin-top: 1rem;
+    }
+
+    .form-error {
+        color: #dc3545;
+        font-size: 0.9rem;
+    }
+</style>
+
+<div class="translation-container">
+    <h1>Ajouter une traduction pour : <strong>{{ source.sourcekey }}</strong></h1>
+    <h3>Texte source : « {{ source.content }} »</h3>
+
+    {{ form_start(form) }}
+
+        <div class="form-group">
+            {{ form_label(form.targetLanguage) }}
+            {{ form_widget(form.targetLanguage) }}
+            {{ form_errors(form.targetLanguage) }}
+        </div>
+
+        <div class="form-group">
+            {{ form_label(form.translatedContent) }}
+            {{ form_widget(form.translatedContent) }}
+            {{ form_errors(form.translatedContent) }}
+        </div>
+
+        <button class="btn btn-primary">💾 Enregistrer</button>
+
+    {{ form_end(form) }}
+</div>
+{% endblock %}

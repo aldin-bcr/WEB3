@@ -1,0 +1,145 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block body %}
+<style>
+    .registration-wrapper {
+        max-width: 600px;
+        margin: 4rem auto;
+        padding: 2.5rem;
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .registration-wrapper h1 {
+        text-align: center;
+        margin-bottom: 2rem;
+        font-weight: 600;
+        font-size: 1.8rem;
+    }
+
+    .registration-wrapper input[type="text"],
+    .registration-wrapper input[type="email"],
+    .registration-wrapper input[type="password"],
+    .registration-wrapper textarea,
+    .registration-wrapper select {
+        width: 100%;
+        padding: 0.75rem;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .checkbox-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .checkbox-group label {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+        margin-right: 0.5rem;
+        width: 18px;
+        height: 18px;
+    }
+
+    .btn-submit {
+        width: 100%;
+        margin-top: 1.5rem;
+    }
+
+    .text-center {
+        text-align: center;
+    }
+
+    .text-center a {
+        margin-top: 1rem;
+        display: inline-block;
+        text-decoration: none;
+        color: #0d6efd;
+    }
+
+    .role-title {
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+        font-size: 1.1rem;
+        color: #333;
+    }
+
+    .login-footer {
+        margin-top: 1.5rem;
+        text-align: center;
+        font-weight: 500;
+    }
+
+    .login-footer a {
+        text-decoration: none;
+        color: rgb(29, 57, 180);
+    }
+
+
+    .btn-primary {
+        background: rgb(29, 57, 180);
+    }
+
+</style>
+
+<div class="registration-wrapper">
+    <h1>📝 Inscription</h1>
+
+    {{ form_start(registrationForm) }}
+
+        {{ form_widget(registrationForm.email, {
+            attr: { placeholder: 'Email' }
+        }) }}
+
+        {{ form_widget(registrationForm.username, {
+            attr: { placeholder: "Nom d'utilisateur" }
+        }) }}
+
+        {{ form_widget(registrationForm.password, {
+            attr: { placeholder: 'Mot de passe' }
+        }) }}
+
+        {{ form_widget(registrationForm.description, {
+            attr: { placeholder: 'Votre description' }
+        }) }}
+
+        <div class="checkbox-group">
+            <div class="role-title">Qui êtes-vous ?</div>
+            {% for choice in registrationForm.roles %}
+                <label>
+                    {{ form_widget(choice) }}
+                    {{ choice.vars.label }}
+                </label>
+            {% endfor %}
+        </div>
+
+        <div class="checkbox-group">
+	    <div class="role-title">Langue(s) parlée(s)</div>
+            {% for choice in registrationForm.languages %}
+                <label>
+                    {{ form_widget(choice) }}
+                    {{ choice.vars.label }}
+                </label>
+            {% endfor %}
+        </div>
+
+        <button class="btn btn-primary btn-submit">Créer mon compte</button>
+
+    {{ form_end(registrationForm) }}
+
+    <div class="login-footer">
+        <p>Déjà un compte ? <a href="{{ path('app_login') }}">Se connecter</a></p>
+    </div>
+
+</div>
+
+{% endblock %}

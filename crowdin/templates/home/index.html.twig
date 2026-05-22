@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Bienvenue sur Translator{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/home.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="home-page">
+  <header>
+    <div class="container1">
+      <h1>Bienvenue sur <strong>Translator</strong></h1>
+      <p>3 maitres mots : Rapidité, Efficacité, Gratuit</p>
+      <img
+        class="hero-image"
+        src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80"
+        alt="Traduction collaborative"
+        loading="lazy"
+      >
+    </div>
+  </header>
+
+  <section class="container1 features1" aria-label="Fonctionnalités principales">
+    <article class="card" tabindex="0" role="region" aria-labelledby="feature1-title">
+      <div class="card-icon" aria-hidden="true"></div>
+      <h3 id="feature1-title" class="card-title">Rapidité</h3>
+      <p class="card-text">
+        Gagnez un temps précieux grâce à une interface intuitive qui vous permet de lancer vos projets de traduction en quelques clics.
+      </p>
+    </article>
+
+    <article class="card" tabindex="0" role="region" aria-labelledby="feature2-title">
+      <div class="card-icon" aria-hidden="true"></div>
+      <h3 id="feature2-title" class="card-title">Efficacité</h3>
+      <p class="card-text">
+        Collaborez avec vos équipes de manière fluide, aucune perte de temps dans la recherche, tout est correctement filtré.
+      </p>
+    </article>
+
+    <article class="card" tabindex="0" role="region" aria-labelledby="feature3-title">
+      <div class="card-icon" aria-hidden="true"></div>
+      <h3 id="feature3-title" class="card-title">Gratuit</h3>
+      <p class="card-text">
+        Profitez de toutes les fonctionnalités de Translator sans aucun coût : créez, traduisez et suivez vos projets librement.
+      </p>
+    </article>
+  </section>
+
+  <section class="cta-section" aria-label="Invitation à rejoindre Translator">
+    <h2>Envie de transformer votre façon de traduire ?</h2>
+    <a href="{{ path('app_register') }}" class="btn-primary" role="button">Nous rejoindre</a>
+  </section>
+</div>
+{% endblock %}

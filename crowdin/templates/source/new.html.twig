@@ -1,0 +1,99 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle source{% endblock %}
+
+{% block body %}
+<style>
+    .source-form-container {
+        max-width: 600px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background-color: #f9f9f9;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .source-form-container h1 {
+        font-size: 1.75rem;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+
+    .form-group {
+        margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+        font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 0.5rem;
+        border-radius: 8px;
+        border: 1px solid #ced4da;
+        font-size: 1rem;
+    }
+
+    .btn-primary {
+        width: 100%;
+        padding: 0.6rem;
+        font-size: 1rem;
+        border-radius: 8px;
+        margin-top: 1rem;
+    }
+
+    .back-link {
+        display: block;
+        text-align: center;
+        margin-top: 1rem;
+        color: #007bff;
+        text-decoration: none;
+    }
+
+    .back-link:hover {
+        text-decoration: underline;
+    }
+
+    .import-section {
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #ddd;
+    }
+</style>
+
+<div class="source-form-container">
+    <h1>Ajouter une source au projet : {{ project.name }}</h1>
+
+    {# Formulaire normal #}
+    {{ form_start(form) }}
+        <div class="form-group">
+            {{ form_label(form.sourceKey) }}
+            {{ form_widget(form.sourceKey) }}
+            {{ form_errors(form.sourceKey) }}
+        </div>
+
+        <div class="form-group">
+            {{ form_label(form.content) }}
+            {{ form_widget(form.content) }}
+            {{ form_errors(form.content) }}
+        </div>
+
+        <button class="btn btn-primary">➕ Ajouter</button>
+    {{ form_end(form) }}
+
+    <div class="import-section">
+        <h2>📥 Importer un fichier CSV</h2>
+        <form method="post" action="{{ path('app_source_import', { id: project.id }) }}" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="csv_file">Sélectionner un fichier CSV</label>
+                <input type="file" name="csv_file" id="csv_file" accept=".csv" required>
+            </div>
+            <button type="submit" class="btn btn-primary">📂 Importer CSV</button>
+        </form>
+    </div>
+
+    <a href="{{ path('app_project_index') }}" class="back-link">← Retour aux projets</a>
+</div>
+{% endblock %}

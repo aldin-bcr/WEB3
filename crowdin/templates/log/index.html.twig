@@ -1,0 +1,112 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block body %}
+<style>
+    .login-wrapper {
+        max-width: 600px;
+        margin: 4rem auto;
+        padding: 2.5rem;
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .login-wrapper h1 {
+        text-align: center;
+        margin-bottom: 2rem;
+        font-weight: 600;
+        font-size: 1.8rem;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+        width: 100%;
+        padding: 0.75rem;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .btn-login {
+        width: 100%;
+        padding: 0.75rem;
+        font-size: 1rem;
+        background-color: #0d6efd;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.2s ease-in-out;
+    }
+
+    .btn-login:hover {
+        background-color: #084cdf;
+    }
+
+    .error-message {
+        color: #dc3545;
+        margin-bottom: 1.5rem;
+        font-size: 0.95rem;
+        text-align: center;
+    }
+
+    .login-footer {
+        margin-top: 1.5rem;
+        text-align: center;
+        font-weight: 500;
+    }
+
+    .login-footer a {
+        text-decoration: none;
+        color: rgb(29, 57, 180);
+    }
+
+    .btn-submit {
+        width: 100%;
+        margin-top: 1.5rem;
+    }
+
+    .btn-primary {
+        background: rgb(29, 57, 180);
+    }
+</style>
+
+<div class="login-wrapper">
+    <h1>🔐 Connexion</h1>
+
+    {% if error %}
+        <div class="error-message">
+            {{ error.messageKey|trans(error.messageData, 'security') }}
+        </div>
+    {% endif %}
+
+    <form action="{{ path('app_login') }}" method="post" autocomplete="off">
+        <input
+            type="email"
+            name="email"
+            value="{{ last_username }}"
+            required
+            autofocus
+            placeholder="Email"
+        >
+
+        <input
+            type="password"
+            name="password"
+            required
+            placeholder="Mot de passe"
+        >
+
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+        <button class="btn btn-primary btn-submit" type="submit">Se connecter</button>
+    </form>
+
+    <div class="login-footer">
+        <p>Pas encore de compte ? <a href="{{ path('app_register') }}">S’inscrire</a></p>
+    </div>
+</div>
+{% endblock %}
